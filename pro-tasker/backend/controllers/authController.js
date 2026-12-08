@@ -1,4 +1,3 @@
-
 import bcrypt from 'bcrypt';
 import User from '../models/User.js';
 import generateToken from '../utils/generateToken.js';
@@ -38,10 +37,7 @@ export const registerUser = async (req, res) => {
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (
-      !emailRegex.test(normalizedEmail) ||
-      normalizedEmail.length > 254
-    ) {
+    if (!emailRegex.test(normalizedEmail) || normalizedEmail.length > 254) {
       return res.status(400).json({
         success: false,
         message: 'Please enter a valid email address',
@@ -142,10 +138,7 @@ export const loginUser = async (req, res) => {
     }
 
     // Validate input lengths
-    if (
-      email.trim().length > 254 ||
-      Buffer.byteLength(password, 'utf8') > 72
-    ) {
+    if (email.trim().length > 254 || Buffer.byteLength(password, 'utf8') > 72) {
       return res.status(400).json({
         success: false,
         message: 'Invalid login information',
@@ -169,10 +162,7 @@ export const loginUser = async (req, res) => {
     }
 
     // Compare the password with the stored hash
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
       return res.status(401).json({

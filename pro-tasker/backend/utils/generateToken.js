@@ -1,4 +1,3 @@
-
 import jwt from 'jsonwebtoken';
 
 // Generate a JWT and store it in a cookie
