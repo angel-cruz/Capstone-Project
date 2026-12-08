@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import cookieParser from 'cookie-parser';
 
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
@@ -15,14 +16,17 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+// Configure CORS
 app.use(
   cors({
     origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    credentials: true,
   })
 );
 
+// Middleware
 app.use(express.json({ limit: '10kb' }));
+app.use(cookieParser());
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -49,16 +53,24 @@ app.use((req, res) => {
 // Connect to MongoDB before starting the server
 const startServer = async () => {
   try {
+    // Validate JWT secret
+    if (
+      !process.env.JWT_SECRET ||
+      process.env.JWT_SECRET.length < 32
+    ) {
+      throw new Error('A strong JWT_SECRET is required');
+    }
+
     await connectDB();
 
-    // Wait for the User model indexes to initialize
+    // Wait for User model indexes
     await User.init();
 
     app.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
     });
   } catch (error) {
-    console.error('Application startup failed:', error.name);
+    console.error('Application startup failed:', error.message);
     process.exit(1);
   }
 };

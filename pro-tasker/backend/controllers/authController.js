@@ -1,7 +1,7 @@
 
-import generateToken from '../utils/generateToken.js';
 import bcrypt from 'bcrypt';
 import User from '../models/User.js';
+import generateToken from '../utils/generateToken.js';
 
 // Register a new user
 export const registerUser = async (req, res) => {
@@ -119,6 +119,87 @@ export const registerUser = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: 'An error occurred during registration',
+    });
+  }
+};
+
+// Log in an existing user
+export const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body || {};
+
+    // Validate required fields
+    if (
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      !email.trim() ||
+      !password.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Email and password are required',
+      });
+    }
+
+    // Validate input lengths
+    if (
+      email.trim().length > 254 ||
+      Buffer.byteLength(password, 'utf8') > 72
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid login information',
+      });
+    }
+
+    // Normalize the email address
+    const normalizedEmail = email.trim().toLowerCase();
+
+    // Find the user in MongoDB
+    const user = await User.findOne({
+      email: normalizedEmail,
+    }).select('+password');
+
+    // Check if the user exists
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password',
+      });
+    }
+
+    // Compare the password with the stored hash
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      user.password
+    );
+
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password',
+      });
+    }
+
+    // Generate the authentication token
+    generateToken(res, user._id);
+
+    // Return user information
+    return res.status(200).json({
+      success: true,
+      message: 'Login successful',
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error('Login error:', error.name);
+
+    return res.status(500).json({
+      success: false,
+      message: 'An error occurred during login',
     });
   }
 };
