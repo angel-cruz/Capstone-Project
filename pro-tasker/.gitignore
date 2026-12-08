@@ -1,0 +1,17 @@
+cat >> .gitignore <<'EOF'
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
+
+# Build files
+dist/
+build/
+EOF
