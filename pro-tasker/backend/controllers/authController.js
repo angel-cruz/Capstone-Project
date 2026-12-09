@@ -194,3 +194,22 @@ export const loginUser = async (req, res) => {
     });
   }
 };
+
+// Get the currently authenticated user
+export const getMe = (req, res) => {
+  const user = req.user;
+
+  // Prevent caching of user information
+  res.set('Cache-Control', 'no-store');
+
+  return res.status(200).json({
+    success: true,
+    message: 'User retrieved successfully',
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      createdAt: user.createdAt,
+    },
+  });
+};
