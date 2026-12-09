@@ -6,6 +6,8 @@ import cookieParser from 'cookie-parser';
 
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import projectRoutes from './routes/projectRoutes.js';
 import User from './models/User.js';
 import Project from './models/Project.js';
 
@@ -41,6 +43,9 @@ app.get('/api/health', (req, res) => {
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+
+// Project management routes
+app.use('/api/projects', projectRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
