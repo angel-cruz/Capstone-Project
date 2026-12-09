@@ -19,8 +19,12 @@ import {
 export const createApp = () => {
   const app = express();
 
-  const clientOrigin =
-    process.env.CLIENT_URL || 'http://localhost:5173';
+  const clientOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+
+  // Trust the hosting platform's reverse proxy
+  if (process.env.TRUST_PROXY === '1') {
+    app.set('trust proxy', 1);
+  }
 
   // Security headers
   app.use(helmet());
@@ -31,12 +35,20 @@ export const createApp = () => {
       origin: clientOrigin,
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: [
-        'Content-Type',
-        'X-CSRF-Protection',
-      ],
+      allowedHeaders: ['Content-Type', 'X-CSRF-Protection'],
     })
   );
+
+  // Health check
+  app.get('/api/health', (req, res) => {
+    const isConnected = mongoose.connection.readyState === 1;
+
+    return res.status(isConnected ? 200 : 503).json({
+      success: isConnected,
+      message: 'Pro-Tasker API is running',
+      database: isConnected ? 'Connected' : 'Disconnected',
+    });
+  });
 
   // Protect API endpoints
   app.use('/api', createApiLimiter());
@@ -58,20 +70,6 @@ export const createApp = () => {
     next();
   });
 
-  // Health check
-  app.get('/api/health', (req, res) => {
-    const isConnected =
-      mongoose.connection.readyState === 1;
-
-    return res.status(isConnected ? 200 : 503).json({
-      success: isConnected,
-      message: 'Pro-Tasker API is running',
-      database: isConnected
-        ? 'Connected'
-        : 'Disconnected',
-    });
-  });
-
   // Application routes
   app.use('/api/auth', authRoutes);
   app.use('/api/projects', projectRoutes);
@@ -84,7 +82,7 @@ export const createApp = () => {
     });
   });
 
-  // Centralized error handling must come last
+  // Centralized error handling
   app.use(errorHandler);
 
   return app;

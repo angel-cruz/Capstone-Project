@@ -2,10 +2,14 @@ import jwt from 'jsonwebtoken';
 
 // Shared authentication cookie settings
 export const getCookieOptions = () => {
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  const isCrossSite = isProduction && process.env.COOKIE_SAME_SITE === 'none';
+
   return {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: isProduction,
+    sameSite: isCrossSite ? 'none' : 'lax',
     path: '/',
   };
 };
