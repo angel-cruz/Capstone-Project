@@ -213,3 +213,16 @@ export const getMe = (req, res) => {
     },
   });
 };
+
+// Log out the current user
+export const logoutUser = (req, res) => {
+  // Remove the authentication cookie
+  res.clearCookie('jwt', getCookieOptions());
+
+  res.set('Cache-Control', 'no-store');
+
+  return res.status(200).json({
+    success: true,
+    message: 'Logout successful',
+  });
+};
