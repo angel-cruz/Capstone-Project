@@ -19,7 +19,10 @@ function Login() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const successMessage = location.state?.message;
+  const notificationMessage = location.state?.message;
+
+  const notificationType =
+    location.state?.messageType === 'warning' ? 'warning' : 'success';
 
   // Update form fields
   const handleChange = (event) => {
@@ -34,6 +37,11 @@ function Login() {
   // Submit login credentials
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (submitting) {
+      return;
+    }
+
     setError('');
 
     const { email, password } = formData;
@@ -56,7 +64,7 @@ function Login() {
         password,
       });
 
-      // Return the user to the requested protected page
+      // Return to the originally requested protected page
       const from = location.state?.from;
 
       const destination =
@@ -85,9 +93,9 @@ function Login() {
 
             <p className="text-secondary">Log in to manage your projects.</p>
 
-            {successMessage && !error && (
-              <div className="alert alert-success" role="status">
-                {successMessage}
+            {notificationMessage && !error && (
+              <div className={`alert alert-${notificationType}`} role="status">
+                {notificationMessage}
               </div>
             )}
 

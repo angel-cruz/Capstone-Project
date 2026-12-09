@@ -1,18 +1,41 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+
+import ProjectForm from '../components/ProjectForm.jsx';
+import { createProject } from '../api/projectApi.js';
 
 function CreateProject() {
+  const navigate = useNavigate();
+
+  // Create a project and return to the dashboard
+  const handleCreate = async (projectData) => {
+    await createProject(projectData);
+
+    navigate('/dashboard', {
+      replace: true,
+      state: {
+        message: 'Project created successfully.',
+      },
+    });
+  };
+
   return (
-    <div className="card shadow-sm">
-      <div className="card-body p-4">
-        <h1 className="h3">Create Project</h1>
+    <div className="row justify-content-center">
+      <div className="col-12 col-lg-8">
+        <div className="card shadow-sm">
+          <div className="card-body p-4">
+            <h1 className="h3 mb-3">Create Project</h1>
 
-        <p className="text-secondary">
-          The project creation form will be implemented soon.
-        </p>
+            <p className="text-secondary">
+              Enter the information for your new project.
+            </p>
 
-        <Link to="/dashboard" className="btn btn-secondary">
-          Back to Dashboard
-        </Link>
+            <ProjectForm
+              onSubmit={handleCreate}
+              submitLabel="Create Project"
+              cancelPath="/dashboard"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

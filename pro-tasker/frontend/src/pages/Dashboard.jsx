@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import useAuth from '../hooks/useAuth.js';
 import { getProjects } from '../api/projectApi.js';
@@ -8,15 +8,29 @@ import getErrorMessage from '../utils/getErrorMessage.js';
 import ProjectCard from '../components/ProjectCard.jsx';
 import LoadingSpinner from '../components/LoadingSpinner.jsx';
 import EmptyState from '../components/EmptyState.jsx';
+import SuccessAlert from '../components/SuccessAlert.jsx';
 
 function Dashboard() {
   const { user } = useAuth();
+
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const [projects, setProjects] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [retryCount, setRetryCount] = useState(0);
+
+  const successMessage = location.state?.message || '';
+
+  // Dismiss the success notification
+  const dismissMessage = () => {
+    navigate('/dashboard', {
+      replace: true,
+      state: null,
+    });
+  };
 
   // Retrieve projects when the dashboard loads
   useEffect(() => {
@@ -39,7 +53,6 @@ function Dashboard() {
 
         setProjects([]);
 
-        // Authentication errors are handled by AuthProvider
         if (error.response?.status !== 401) {
           setError(getErrorMessage(error, 'Unable to load your projects.'));
         }
@@ -67,13 +80,15 @@ function Dashboard() {
     );
   });
 
-  // Retry a failed project request
+  // Retry a failed request
   const handleRetry = () => {
     setRetryCount((previousCount) => previousCount + 1);
   };
 
   return (
     <div>
+      <SuccessAlert message={successMessage} onDismiss={dismissMessage} />
+
       {/* Dashboard header */}
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
@@ -108,7 +123,6 @@ function Dashboard() {
       {/* Dashboard content */}
       {!loading && !error && (
         <>
-          {/* Project summary */}
           <div className="row g-3 mb-4">
             <div className="col-12 col-md-6">
               <div className="card h-100 shadow-sm">
@@ -153,7 +167,7 @@ function Dashboard() {
             </div>
           )}
 
-          {/* No projects available */}
+          {/* Empty project state */}
           {projects.length === 0 && (
             <EmptyState
               title="No projects yet"
@@ -165,7 +179,7 @@ function Dashboard() {
             </EmptyState>
           )}
 
-          {/* No search results */}
+          {/* Empty search state */}
           {projects.length > 0 && filteredProjects.length === 0 && (
             <EmptyState
               title="No matching projects"

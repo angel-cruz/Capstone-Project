@@ -4,7 +4,8 @@ import useAuth from '../hooks/useAuth.js';
 import LoadingSpinner from './LoadingSpinner.jsx';
 
 function ProtectedRoute() {
-  const { isAuthenticated, loading, sessionError, sessionExpired } = useAuth();
+  const { user, isAuthenticated, loading, sessionError, sessionExpired } =
+    useAuth();
 
   const location = useLocation();
 
@@ -40,13 +41,15 @@ function ProtectedRoute() {
           message: sessionExpired
             ? 'Your session is no longer valid. Please log in again.'
             : undefined,
+          messageType: sessionExpired ? 'warning' : undefined,
         }}
         replace
       />
     );
   }
 
-  return <Outlet />;
+  // Reset private component state if the user changes
+  return <Outlet key={user.id} />;
 }
 
 export default ProtectedRoute;
