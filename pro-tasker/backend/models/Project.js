@@ -1,4 +1,3 @@
-
 import mongoose from 'mongoose';
 
 // Define the project schema
@@ -15,10 +14,7 @@ const projectSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Project description is required'],
       trim: true,
-      maxlength: [
-        1000,
-        'Project description cannot exceed 1000 characters',
-      ],
+      maxlength: [1000, 'Project description cannot exceed 1000 characters'],
     },
 
     owner: {

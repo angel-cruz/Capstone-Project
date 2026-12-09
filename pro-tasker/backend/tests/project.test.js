@@ -1,4 +1,3 @@
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
@@ -26,10 +25,7 @@ test('rejects a missing project name', async () => {
     name: '',
   });
 
-  await assert.rejects(
-    project.validate(),
-    /Project name is required/
-  );
+  await assert.rejects(project.validate(), /Project name is required/);
 });
 
 // Test missing project description
@@ -39,10 +35,7 @@ test('rejects a missing description', async () => {
     description: '',
   });
 
-  await assert.rejects(
-    project.validate(),
-    /Project description is required/
-  );
+  await assert.rejects(project.validate(), /Project description is required/);
 });
 
 // Test missing owner
@@ -52,10 +45,7 @@ test('rejects a missing owner', async () => {
     owner: undefined,
   });
 
-  await assert.rejects(
-    project.validate(),
-    /Project owner is required/
-  );
+  await assert.rejects(project.validate(), /Project owner is required/);
 });
 
 // Test invalid owner ID
@@ -65,10 +55,7 @@ test('rejects an invalid owner ID', async () => {
     owner: 'invalid-id',
   });
 
-  await assert.rejects(
-    project.validate(),
-    /Cast to ObjectId failed/
-  );
+  await assert.rejects(project.validate(), /Cast to ObjectId failed/);
 });
 
 // Test project name length
@@ -118,10 +105,7 @@ test('rejects whitespace-only names', async () => {
     name: '   ',
   });
 
-  await assert.rejects(
-    project.validate(),
-    /Project name is required/
-  );
+  await assert.rejects(project.validate(), /Project name is required/);
 });
 
 // Test project owner relationship
