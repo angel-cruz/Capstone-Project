@@ -1,4 +1,15 @@
+
 import jwt from 'jsonwebtoken';
+
+// Shared authentication cookie settings
+export const getCookieOptions = () => {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+  };
+};
 
 // Generate a JWT and store it in a cookie
 const generateToken = (res, userId) => {
@@ -11,13 +22,10 @@ const generateToken = (res, userId) => {
     }
   );
 
-  // Configure the authentication cookie
+  // Set the authentication cookie
   res.cookie('jwt', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    ...getCookieOptions(),
     maxAge: 24 * 60 * 60 * 1000,
-    path: '/',
   });
 };
 
