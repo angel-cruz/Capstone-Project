@@ -1,7 +1,8 @@
 import bcrypt from 'bcrypt';
 import User from '../models/User.js';
-import generateToken from '../utils/generateToken.js';
-
+import generateToken, {
+  getCookieOptions,
+} from '../utils/generateToken.js';
 // Register a new user
 export const registerUser = async (req, res) => {
   try {
