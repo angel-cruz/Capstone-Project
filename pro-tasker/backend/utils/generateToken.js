@@ -1,4 +1,3 @@
-
 import jwt from 'jsonwebtoken';
 
 // Shared authentication cookie settings

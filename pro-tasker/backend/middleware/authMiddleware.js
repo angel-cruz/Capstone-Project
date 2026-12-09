@@ -1,4 +1,3 @@
-
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
@@ -44,8 +43,9 @@ export const protect = async (req, res, next) => {
 
   try {
     // Find the authenticated user
-    const user = await User.findById(decoded.userId)
-      .select('name email createdAt');
+    const user = await User.findById(decoded.userId).select(
+      'name email createdAt'
+    );
 
     if (!user) {
       return res.status(401).json({
