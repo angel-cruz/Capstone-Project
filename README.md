@@ -1,5 +1,34 @@
-# Capstone-Project
 
-<img width="139" height="150" alt="project arch" src="https://github.com/user-attachments/assets/0c616b93-e174-4267-af08-21107d95edd9" />
+## Application Screenshots
 
-<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, Segoe UI, Helvetica, Apple Color Emoji, Arial, sans-serif, Segoe UI Emoji, Segoe UI Symbol" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 340 365" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="65" y="10" width="210" height="60" rx="9" fill="#0891b2" fill-opacity=".1" stroke="#0891b2"/><text x="170" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">React Frontend</text><text x="170" y="52" text-anchor="middle" font-size="11" fill="currentColor">Pages · Components · Context</text><path d="M170 70 V112 M165 105 L170 112 L175 105" stroke="currentColor" fill="none"/><text x="181" y="94" font-size="10" fill="currentColor">HTTP / JSON</text><rect x="65" y="112" width="210" height="48" rx="8" fill="#64748b" fill-opacity=".1" stroke="#64748b"/><text x="170" y="132" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Express REST API</text><text x="170" y="147" font-size="10" text-anchor="middle" fill="currentColor">Routes</text><path d="M170 160 V181" stroke="currentColor"/><rect x="65" y="181" width="210" height="36" rx="7" fill="#d97706" fill-opacity=".1" stroke="#d97706"/><text x="170" y="203" text-anchor="middle" font-size="12" fill="currentColor">Authentication Middleware</text><path d="M170 217 V235 H85 V247 M170 235 H255 V247" stroke="currentColor" fill="none"/><rect x="10" y="247" width="150" height="40" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".08"/><rect x="180" y="247" width="150" height="40" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".08"/><text x="85" y="271" text-anchor="middle" font-size="12" fill="currentColor">Auth Controller</text><text x="255" y="271" text-anchor="middle" font-size="12" fill="currentColor">Project Controller</text><path d="M85 287 V301 H170 V315 M255 287 V301 H170" stroke="currentColor" fill="none"/><rect x="65" y="315" width="210" height="42" rx="8" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"/><text x="170" y="332" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">MongoDB</text><text x="170" y="347" text-anchor="middle" font-size="10" fill="currentColor">Users · Projects</text></svg>
+### Home Page
+
+![Home Page](docs/screenshots/home.png)
+
+### Registration
+
+![Registration](docs/screenshots/register.png)
+
+### Login
+
+![Login](docs/screenshots/login.png)
+
+### Project Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Create Project
+
+![Create Project](docs/screenshots/create-project.png)
+
+### Project Details
+
+![Project Details](docs/screenshots/project-details.png)
+
+### Edit Project
+
+![Edit Project](docs/screenshots/edit-project.png)
+
+### Delete Confirmation
+
+![Delete Confirmation](docs/screenshots/delete-confirmation.png)
