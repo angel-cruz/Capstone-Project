@@ -1,32 +1,26 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
 import useAuth from '../hooks/useAuth.js';
+import LoadingSpinner from './LoadingSpinner.jsx';
 
 function ProtectedRoute() {
-  const { isAuthenticated, loading, sessionError } = useAuth();
+  const { isAuthenticated, loading, sessionError, sessionExpired } = useAuth();
 
   const location = useLocation();
 
-  // Wait until the session check finishes
+  // Wait for session restoration
   if (loading) {
-    return (
-      <div className="text-center py-5" role="status">
-        <div className="spinner-border text-primary">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-
-        <p className="mt-3">Checking your session...</p>
-      </div>
-    );
+    return <LoadingSpinner message="Checking your session..." />;
   }
 
-  // Display connection errors instead of redirecting
+  // Handle session restoration errors
   if (sessionError) {
     return (
       <div className="alert alert-danger" role="alert">
         <p>{sessionError}</p>
 
         <button
+          type="button"
           className="btn btn-outline-danger"
           onClick={() => window.location.reload()}
         >
@@ -38,7 +32,18 @@ function ProtectedRoute() {
 
   // Redirect unauthenticated users
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return (
+      <Navigate
+        to="/login"
+        state={{
+          from: location,
+          message: sessionExpired
+            ? 'Your session is no longer valid. Please log in again.'
+            : undefined,
+        }}
+        replace
+      />
+    );
   }
 
   return <Outlet />;

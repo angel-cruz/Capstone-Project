@@ -8,6 +8,35 @@ function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sessionError, setSessionError] = useState('');
+  const [sessionExpired, setSessionExpired] = useState(false);
+
+  // Handle unauthorized project API responses
+  useEffect(() => {
+    const interceptor = api.interceptors.response.use(
+      (response) => response,
+
+      (error) => {
+        const status = error.response?.status;
+        const url = error.config?.url || '';
+
+        const isProjectRequest =
+          url === '/projects' || url.startsWith('/projects/');
+
+        if (status === 401 && isProjectRequest) {
+          setUser(null);
+          setSessionError('');
+          setSessionExpired(true);
+        }
+
+        return Promise.reject(error);
+      }
+    );
+
+    // Remove the interceptor when the provider unmounts
+    return () => {
+      api.interceptors.response.eject(interceptor);
+    };
+  }, []);
 
   // Restore the user's session when the app loads
   useEffect(() => {
@@ -30,7 +59,6 @@ function AuthProvider({ children }) {
 
         setUser(null);
 
-        // A 401 means there is no valid session
         if (error.response?.status !== 401) {
           setSessionError(
             getErrorMessage(error, 'Unable to restore your session.')
@@ -63,6 +91,7 @@ function AuthProvider({ children }) {
 
     setUser(response.data.user);
     setSessionError('');
+    setSessionExpired(false);
 
     return response.data;
   };
@@ -73,12 +102,14 @@ function AuthProvider({ children }) {
 
     setUser(null);
     setSessionError('');
+    setSessionExpired(false);
   };
 
   const value = {
     user,
     loading,
     sessionError,
+    sessionExpired,
     isAuthenticated: Boolean(user),
     register,
     login,
