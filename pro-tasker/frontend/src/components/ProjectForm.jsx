@@ -62,8 +62,9 @@ function ProjectForm({
         description: formData.description.trim(),
       });
     } catch (error) {
+      // Ignore cancelled requests and expired sessions
       // AuthProvider handles unauthorized requests
-      if (error.response?.status !== 401) {
+      if (error.code !== 'ERR_CANCELED' && error.response?.status !== 401) {
         setServerError(getErrorMessage(error, 'Unable to save your project.'));
       }
     } finally {

@@ -49,7 +49,9 @@ function ProjectDetailsContent({ id }) {
         },
       });
     } catch (error) {
-      if (error.response?.status !== 401) {
+      // Ignore cancelled requests and expired sessions
+      // AuthProvider handles unauthorized requests
+      if (error.code !== 'ERR_CANCELED' && error.response?.status !== 401) {
         setDeleteError(getErrorMessage(error, 'Unable to delete project.'));
       }
     } finally {
