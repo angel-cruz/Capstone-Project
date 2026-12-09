@@ -1,3 +1,4 @@
+
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -7,6 +8,7 @@ import cookieParser from 'cookie-parser';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import User from './models/User.js';
+import Project from './models/Project.js';
 
 // Load environment variables
 dotenv.config();
@@ -59,8 +61,9 @@ const startServer = async () => {
 
     await connectDB();
 
-    // Wait for User model indexes
+    // Wait for database model initialization
     await User.init();
+    await Project.init();
 
     app.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
