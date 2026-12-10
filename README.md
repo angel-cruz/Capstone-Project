@@ -3,6 +3,8 @@
 
 ## Project Description
 
+[Live Demo: Pro-Tasker](https://pro-tasker-ptmp.onrender.com)
+
 Pro-Tasker is a full-stack project management application
 developed using the MERN stack as part of the Per Scholas
 AI-Native Software Engineering capstone project.
